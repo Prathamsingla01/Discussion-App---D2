@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discussion Portal - Ask questions, get responses, and collaborate with others.">
+    <title>Discussion Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="app-header">
+        <h1>Discussion Portal</h1>
+    </header>
+
+    <main id="app-main">
+        <!-- Left Pane -->
+        <aside id="left-pane">
+            <div id="left-toolbar">
+                <button id="new-question-btn" onclick="showNewQuestionForm()">New Question form</button>
+                <input type="text" id="search-input" placeholder="search questions..." oninput="filterQuestions()">
+            </div>
+            <div id="question-list">
+                <!-- Questions will be rendered here -->
+            </div>
+        </aside>
+
+        <!-- Right Pane -->
+        <section id="right-pane">
+            <!-- Default: New Question Form -->
+            <div id="new-question-form-container">
+                <h2>Welcome to Discussion Portal !</h2>
+                <p class="form-subtitle">Enter a subject and question to get started</p>
+                <form id="question-form" onsubmit="submitQuestion(event)">
+                    <input type="text" id="question-subject" placeholder="Subject" required>
+                    <textarea id="question-body" placeholder="Question" rows="6" required></textarea>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Submit</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Question Detail View (hidden by default) -->
+            <div id="question-detail-container" style="display: none;">
+                <!-- Question Section -->
+                <h3 class="section-label">Question</h3>
+                <div id="detail-question-card">
+                    <div class="question-detail-header">
+                        <div class="vote-controls">
+                            <button class="vote-btn upvote" id="question-upvote-btn" onclick="voteQuestion(1)">&#9650;</button>
+                            <span id="question-vote-count" class="vote-count">0</span>
+                            <button class="vote-btn downvote" id="question-downvote-btn" onclick="voteQuestion(-1)">&#9660;</button>
+                        </div>
+                        <div class="question-detail-content">
+                            <strong id="detail-question-title"></strong>
+                            <p id="detail-question-body"></p>
+                        </div>
+                    </div>
+                    <div class="resolve-row">
+                        <button id="resolve-btn" class="btn-resolve" onclick="resolveQuestion()">Resolve</button>
+                    </div>
+                </div>
+
+                <!-- Response Section -->
+                <h3 class="section-label">Response</h3>
+                <div id="responses-list">
+                    <!-- Responses rendered here -->
+                </div>
+
+                <!-- Add Response Form -->
+                <h4 class="subsection-label">Add Response</h4>
+                <form id="response-form" onsubmit="submitResponse(event)">
+                    <input type="text" id="response-name" placeholder="Enter Name" required>
+                    <textarea id="response-comment" placeholder="Enter Comment" rows="5" required></textarea>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
